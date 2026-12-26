@@ -974,6 +974,13 @@ html.jaatelo-loading #intro-loader{
   }
   .loader-half-left .loader-iceberg{left:clamp(-92px,-12vw,-46px)}
   .loader-half-right .loader-iceberg{right:clamp(-92px,-12vw,-46px)}
+  /* Pingouin du loader réduit dans la même proportion : le minimum desktop
+     (270px) occupait ~69 % d'un écran de 390px et écrasait les icebergs
+     réduits. Ici ~198px sur téléphone (-27 %), ~338px en tablette portrait
+     (-10 %), toujours entier et lisible au centre, ventre posé sur la
+     banquise (ancrage bas inchangé, traînée recalée via --penguin-w).
+     Au-delà de 820px, le rendu desktop est inchangé. */
+  html.jaatelo-loading #intro-loader{--penguin-w:clamp(198px,44vw,360px)}
 }
 
 /* ---------- Révélation douce au scroll ----------
