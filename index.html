@@ -17,6 +17,10 @@
   try{
     if(window.sessionStorage.getItem("jaatelo-intro-seen")) return;
   }catch(e){ /* stockage bloqué : l'animation se jouera simplement à chaque visite */ }
+  try{
+    var savedLang = window.localStorage.getItem("jaatelo-lang");
+    if(savedLang === "en" || savedLang === "ko") document.documentElement.lang = savedLang;
+  }catch(e){}
   document.documentElement.classList.add("jaatelo-loading");
   window.setTimeout(function(){
     document.documentElement.classList.remove("jaatelo-loading");
@@ -28,7 +32,7 @@
 <title>Jäätelö — Glaces artisanales à Dijon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --creme:#F7F0E6;
@@ -141,6 +145,54 @@ header .nav-cta:hover{background:var(--fraise);border-color:var(--fraise);color:
 }
 .burger:hover{background:rgba(247,240,230,.14)}
 .burger svg{width:22px;height:22px}
+
+/* ---------- Sélecteur de langue FR / EN / 한국어 ----------
+   Pilule crème sur le header chocolat, segment actif en crème pleine,
+   survol bleu glacé comme les catégories. Toujours visible, y compris
+   sur mobile à côté du burger ; il ne déclenche pas la coulure. */
+.lang-switch{
+  display:flex;align-items:center;gap:2px;flex:none;
+  border:1.5px solid rgba(247,240,230,.55);border-radius:999px;padding:3px;
+  background:rgba(247,240,230,.08);
+}
+.lang-switch button{
+  appearance:none;border:0;background:transparent;color:var(--creme);
+  font:inherit;font-weight:800;font-size:.82rem;line-height:1;
+  min-height:36px;padding:.45rem .62rem;border-radius:999px;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.lang-switch button[lang="ko"]{font-family:"Noto Sans KR","Figtree",sans-serif}
+@media (hover:hover) and (pointer:fine){
+  .lang-switch button:hover{color:var(--myrtille)}
+  .lang-switch button[aria-pressed="true"]:hover{color:var(--choco)}
+}
+.lang-switch button[aria-pressed="true"]{background:var(--creme);color:var(--choco)}
+/* Coréen : Noto Sans KR pour le texte, Noto Serif KR pour les titres
+   éditoriaux (Fraunces ne couvre pas le hangul). Le wordmark Jäätelö
+   reste en Fraunces. word-break:keep-all évite les coupures au milieu
+   d'un mot coréen. */
+html[lang="ko"] body{font-family:"Noto Sans KR","Figtree",system-ui,sans-serif;word-break:keep-all}
+html[lang="ko"] h2,html[lang="ko"] h3,html[lang="ko"] .combo-name,
+html[lang="ko"] .adresse,html[lang="ko"] .bandeau-track span,
+html[lang="ko"] .sticker,html[lang="ko"] .cornet-empty,
+html[lang="ko"] .histoire-txt .signature,html[lang="ko"] .pron em{
+  font-family:"Noto Serif KR","Fraunces",Georgia,serif;
+}
+html[lang="ko"] .kicker,html[lang="ko"] .adresse-titre,html[lang="ko"] footer h3{letter-spacing:.08em}
+html[lang="ko"] .hero .promise{max-width:34ch}
+/* « ICE CREAM · DIJON » est plus long que « GLACES · DIJON » : il tient
+   sur une ligne, resserré sur mobile pour ne pas élargir le header. */
+html[lang="en"] .logo .sub{white-space:nowrap;letter-spacing:.09em}
+@media (max-width:460px){
+  html[lang="en"] .logo .sub{font-size:.52rem;letter-spacing:.05em}
+}
+@media (max-width:1120px){
+  .nav{gap:.7rem}
+  .logo img{width:88px}
+  .nav-links a{padding:.5rem .55rem;font-size:.93rem}
+  .nav-cta{padding:.55rem .95rem}
+  .lang-switch button{padding:.45rem .5rem;font-size:.78rem}
+}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden}
@@ -1064,8 +1116,10 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   .valeur p{grid-column:2}
 }
 @media (max-width:760px){
-  .logo img{width:88px}
-  .logo .name{font-size:1.45rem}
+  .logo img{width:70px}
+  .logo .name{font-size:1.32rem}
+  .nav{gap:.6rem}
+  .lang-switch button{min-height:34px;padding:.4rem .5rem;font-size:.78rem}
   .nav-links{
     display:none;position:absolute;top:100%;left:0;right:0;z-index:70;
     flex-direction:column;background:var(--choco);color:var(--creme);
@@ -1094,6 +1148,11 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   .hero-meta{gap:1rem}
 }
 @media (max-width:460px){
+  .logo img{width:58px}
+  .logo .name{font-size:1.12rem}
+  .logo .sub{font-size:.58rem;letter-spacing:.1em}
+  .lang-switch button{padding:.38rem .42rem;font-size:.74rem}
+  .burger{width:42px;height:42px}
   .cornet{grid-template-columns:108px 1fr;column-gap:.85rem;padding:.9rem 1rem .95rem;--scoop-w:62px;--cone-w:58px;--base:58px;--gap:30px}
   .cornet-stage{height:186px}
   .cornet h3{font-size:1.22rem;white-space:nowrap}
@@ -1108,10 +1167,16 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   .valeur{grid-template-columns:52px 1fr;gap:.9rem}
   .valeur .num{font-size:1.9rem}
 }
+@media (max-width:380px){
+  .logo img{width:48px}
+  .logo .name{font-size:1rem}
+  .lang-switch button{padding:.34rem .36rem;font-size:.7rem}
+  .burger{width:38px;height:38px}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
 <!-- Écran de chargement : glisse sur banquise, rebond, splash, ouverture en deux moitiés.
      Affiché uniquement si le script d'en-tête a ajouté .jaatelo-loading (1re visite de la session) ;
@@ -1294,19 +1359,24 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#contenu" aria-label="Jäätelö — retour en haut">
+    <a class="logo" href="#contenu" aria-label="Jäätelö — retour en haut" data-i18n-aria="logoAria">
       <img src="assets/mascotte.webp" alt="" width="2528" height="928">
-      <span><span class="name">Jäätelö</span><span class="sub">Glaces · Dijon</span></span>
+      <span><span class="name">Jäätelö</span><span class="sub" data-i18n="logoSub">Glaces · Dijon</span></span>
     </a>
-    <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale" data-i18n-aria="navAria">
       <ul class="nav-links" id="menu">
-        <li><a href="#parfums">Parfums</a></li>
-        <li><a href="#savoir-faire">Savoir-faire</a></li>
-        <li><a href="#histoire">Histoire</a></li>
-        <li><a href="#boutique">Boutique</a></li>
+        <li><a href="#parfums" data-i18n="navFlavours">Parfums</a></li>
+        <li><a href="#savoir-faire" data-i18n="navCraft">Savoir-faire</a></li>
+        <li><a href="#histoire" data-i18n="navStory">Histoire</a></li>
+        <li><a href="#boutique" data-i18n="navShop">Boutique</a></li>
       </ul>
     </nav>
-    <a class="btn btn-solid nav-cta" href="#adresse">Nous trouver</a>
+    <div class="lang-switch" role="group" aria-label="Langue" data-i18n-aria="langLabel">
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+    </div>
+    <a class="btn btn-solid nav-cta" href="#adresse" data-i18n="findUs">Nous trouver</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
@@ -1322,17 +1392,17 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="pron"><span class="dot" aria-hidden="true"></span> Se prononce <em>« ya-té-leu »</em> — glace, en finnois</p>
+        <p class="pron" data-i18n-html="pron"><span class="dot" aria-hidden="true"></span> Se prononce <em>« ya-té-leu »</em> — glace, en finnois</p>
         <h1>J<span class="uml">ä</span><span class="uml">ä</span>tel<span class="uml">ö</span></h1>
-        <p class="promise">Des glaces artisanales faites maison à Dijon, <strong>sans arôme artificiel, sans colorant, sans conservateur.</strong> Juste le goût des ingrédients.</p>
+        <p class="promise" data-i18n-html="promise">Des glaces artisanales faites maison à Dijon, <strong>sans arôme artificiel, sans colorant, sans conservateur.</strong> Juste le goût des ingrédients.</p>
         <div class="hero-ctas">
-          <a class="btn btn-solid" href="#parfums">Voir les parfums <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#adresse">Nous trouver</a>
+          <a class="btn btn-solid" href="#parfums"><span data-i18n="seeFlavours">Voir les parfums</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#adresse" data-i18n="findUs">Nous trouver</a>
         </div>
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> 22 place de la République</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20c8 0 16-8 16-16-8 0-16 8-16 16Z"/><path d="M4 20C7 14 11 10 17 7"/></svg> Ingrédients choisis, rien d'artificiel</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.2 3.7 1.7 4.1 4.3"/></svg> Par deux frères</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20c8 0 16-8 16-16-8 0-16 8-16 16Z"/><path d="M4 20C7 14 11 10 17 7"/></svg> <span data-i18n="metaIngredients">Ingrédients choisis, rien d'artificiel</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.2 3.7 1.7 4.1 4.3"/></svg> <span data-i18n="metaBrothers">Par deux frères</span></span>
         </div>
       </div>
 
@@ -1352,7 +1422,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
               <span class="streak"></span><span class="streak"></span><span class="streak"></span>
               <span class="dot"></span><span class="dot"></span>
             </div>
-            <img class="mascot-hero" src="assets/mascotte.webp" width="2528" height="928" alt="Le logo Jäätelö : un pingouin qui nage vers la droite entre une vague rose et une vague bleu clair, lunettes et écharpe roses">
+            <img class="mascot-hero" src="assets/mascotte.webp" width="2528" height="928" alt="Le logo Jäätelö : un pingouin qui nage vers la droite entre une vague rose et une vague bleu clair, lunettes et écharpe roses" data-i18n-alt="mascotAlt">
           </div>
           <div class="arch-wave arch-wave-front" aria-hidden="true">
             <svg class="wave-track" viewBox="0 0 2880 90" preserveAspectRatio="none" focusable="false"><use href="#vague-avant"/><use href="#vague-avant" x="1440"/></svg>
@@ -1362,7 +1432,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
-        <div class="sticker" aria-hidden="true"><span><small>Fait maison</small><br>à Dijon</span></div>
+        <div class="sticker" aria-hidden="true"><span data-i18n-html="sticker"><small>Fait maison</small><br>à Dijon</span></div>
       </div>
     </div>
     <div class="wave-divider wave-on-creme" aria-hidden="true">
@@ -1374,7 +1444,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   <!-- ============ BANDEAU ============ -->
   <div class="bandeau" aria-hidden="true">
     <div class="bandeau-track" id="bandeau-track">
-      <span>Sans arôme artificiel <i>✦</i> Sans colorant <i>✦</i> Sans conservateur <i>✦</i> Fait maison <i>✦</i> Inspiration finlandaise <i>✦</i></span>
+      <span data-i18n-html="bandeau">Sans arôme artificiel <i>✦</i> Sans colorant <i>✦</i> Sans conservateur <i>✦</i> Fait maison <i>✦</i> Inspiration finlandaise <i>✦</i></span>
     </div>
   </div>
 
@@ -1388,10 +1458,10 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="kicker">La carte</p>
-          <h2 id="parfums-titre">Parfums <em>signatures</em></h2>
+          <p class="kicker" data-i18n="menuKicker">La carte</p>
+          <h2 id="parfums-titre" data-i18n-html="flavoursTitle">Parfums <em>signatures</em></h2>
         </div>
-        <p class="lede">Cinq parfums pour commencer. Touchez une carte pour composer votre cornet — jusqu'à trois boules, et chaque combo a son nom.</p>
+        <p class="lede" data-i18n="flavoursLede">Cinq parfums pour commencer. Touchez une carte pour composer votre cornet — jusqu'à trois boules, et chaque combo a son nom.</p>
       </div>
 
       <div class="parfums-layout">
@@ -1399,46 +1469,46 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
           <div class="flavor-grid" id="flavor-grid">
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Myrtille">
               <img loading="lazy" decoding="async" class="scoop" src="assets/myrtille.webp" alt="" width="640" height="636" loading="lazy">
-              <h3>Myrtille</h3>
-              <p>Baies nordiques écrasées à la main, pointe d'acidité, finale fraîche comme un lac le matin.</p>
-              <span class="tag">Signature</span>
+              <h3 data-i18n="fMyrtille">Myrtille</h3>
+              <p data-i18n="dMyrtille">Baies nordiques écrasées à la main, pointe d'acidité, finale fraîche comme un lac le matin.</p>
+              <span class="tag" data-i18n="tagSignature">Signature</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Fraise Arctique">
               <img loading="lazy" decoding="async" class="scoop" src="assets/fraise.webp" alt="" width="640" height="636" loading="lazy">
-              <h3>Fraise Arctique</h3>
-              <p>Fraise mûre et crème épaisse. Le rose vient du fruit, jamais d'un colorant.</p>
-              <span class="tag">Signature</span>
+              <h3 data-i18n="fFraise">Fraise Arctique</h3>
+              <p data-i18n="dFraise">Fraise mûre et crème épaisse. Le rose vient du fruit, jamais d'un colorant.</p>
+              <span class="tag" data-i18n="tagSignature">Signature</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Crème Glaciaire">
               <img loading="lazy" decoding="async" class="scoop" src="assets/creme.webp" alt="" width="640" height="636" loading="lazy">
-              <h3>Crème Glaciaire</h3>
-              <p>Notre base : lait, crème, un soupçon de vanille. Dense, lente à fondre.</p>
-              <span class="tag">Classique</span>
+              <h3 data-i18n="fCreme">Crème Glaciaire</h3>
+              <p data-i18n="dCreme">Notre base : lait, crème, un soupçon de vanille. Dense, lente à fondre.</p>
+              <span class="tag" data-i18n="tagClassic">Classique</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Choco">
               <img loading="lazy" decoding="async" class="scoop" src="assets/choco.webp" alt="" width="640" height="636" loading="lazy">
-              <h3>Choco</h3>
-              <p>Cacao intense, amertume nette, texture fondante. Pour les puristes.</p>
-              <span class="tag">Classique</span>
+              <h3 data-i18n="fChoco">Choco</h3>
+              <p data-i18n="dChoco">Cacao intense, amertume nette, texture fondante. Pour les puristes.</p>
+              <span class="tag" data-i18n="tagClassic">Classique</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Brun Caramel">
               <img loading="lazy" decoding="async" class="scoop" src="assets/caramel.webp" alt="" width="640" height="636" loading="lazy">
-              <h3>Brun Caramel</h3>
-              <p>Caramel cuit à la casserole jusqu'au brun, beurre salé en fin de bouche.</p>
-              <span class="tag">Gourmand</span>
+              <h3 data-i18n="fCaramel">Brun Caramel</h3>
+              <p data-i18n="dCaramel">Caramel cuit à la casserole jusqu'au brun, beurre salé en fin de bouche.</p>
+              <span class="tag" data-i18n="tagIndulgent">Gourmand</span>
             </button>
           </div>
-          <p class="proto-note">Carte prototype — parfums définitifs et prix à valider avant ouverture.</p>
+          <p class="proto-note" data-i18n="protoNote">Carte prototype — parfums définitifs et prix à valider avant ouverture.</p>
         </div>
 
         <aside class="cornet reveal" id="cornet-panel" aria-labelledby="cornet-titre">
           <div class="cornet-head">
-            <h3 id="cornet-titre">Votre cornet</h3>
+            <h3 id="cornet-titre" data-i18n="coneTitle">Votre cornet</h3>
             <span class="count" id="cornet-count" aria-hidden="true">0/3</span>
           </div>
           <p class="hint" id="cornet-hint">Touchez les parfums pour empiler vos boules.</p>
           <div class="cornet-stage" id="cornet-stage" data-count="0">
-            <p class="cornet-empty" id="cornet-empty" aria-hidden="true">Le cornet attend sa première boule…</p>
+            <p class="cornet-empty" id="cornet-empty" aria-hidden="true" data-i18n="coneEmpty">Le cornet attend sa première boule…</p>
             <div class="stack" id="stack" aria-hidden="true"></div>
             <div class="cone-wrap" id="cone-wrap">
               <img loading="lazy" decoding="async" class="cone" src="assets/cornet.webp" alt="" width="640" height="1000">
@@ -1446,11 +1516,11 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
             <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
           </div>
           <div class="combo" aria-live="polite">
-            <p class="combo-name empty" id="combo-name">À vous de composer</p>
+            <p class="combo-name empty" id="combo-name" data-i18n="comboEmpty">À vous de composer</p>
             <div class="combo-rule" aria-hidden="true"></div>
             <p class="cornet-list" id="cornet-list"></p>
           </div>
-          <button type="button" class="cornet-reset" id="cornet-reset" disabled>Recommencer</button>
+          <button type="button" class="cornet-reset" id="cornet-reset" disabled data-i18n="reset">Recommencer</button>
         </aside>
       </div>
     </div>
@@ -1466,26 +1536,26 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="kicker">Savoir-faire</p>
-          <h2 id="sf-titre">Rien de caché,<br><em>rien d'ajouté.</em></h2>
+          <p class="kicker" data-i18n="navCraft">Savoir-faire</p>
+          <h2 id="sf-titre" data-i18n-html="craftTitle">Rien de caché,<br><em>rien d'ajouté.</em></h2>
         </div>
-        <p class="lede">Trois engagements, tenus à chaque fournée, dans notre atelier dijonnais.</p>
+        <p class="lede" data-i18n="craftLede">Trois engagements, tenus à chaque fournée, dans notre atelier dijonnais.</p>
       </div>
       <div class="valeurs">
         <article class="valeur reveal">
           <span class="num" aria-hidden="true">01</span>
-          <h3>Des ingrédients choisis</h3>
-          <p>Lait, crème, fruits, cacao : chaque ingrédient est sélectionné pour son goût, pas pour son rendement. Si un fruit n'est pas bon, le parfum attend.</p>
+          <h3 data-i18n="v1Title">Des ingrédients choisis</h3>
+          <p data-i18n="v1Text">Lait, crème, fruits, cacao : chaque ingrédient est sélectionné pour son goût, pas pour son rendement. Si un fruit n'est pas bon, le parfum attend.</p>
         </article>
         <article class="valeur reveal">
           <span class="num" aria-hidden="true">02</span>
-          <h3>Rien d'artificiel</h3>
-          <p>Aucun arôme artificiel, aucun colorant, aucun conservateur. La couleur d'une boule est celle de ce qu'il y a dedans — c'est notre seul argument.</p>
+          <h3 data-i18n="v2Title">Rien d'artificiel</h3>
+          <p data-i18n="v2Text">Aucun arôme artificiel, aucun colorant, aucun conservateur. La couleur d'une boule est celle de ce qu'il y a dedans — c'est notre seul argument.</p>
         </article>
         <article class="valeur reveal">
           <span class="num" aria-hidden="true">03</span>
-          <h3>Fait maison, par nous</h3>
-          <p>Les glaces sont fabriquées sur place, en petites quantités, par les deux frères fondateurs. De la casserole à la vitrine, sans intermédiaire.</p>
+          <h3 data-i18n="v3Title">Fait maison, par nous</h3>
+          <p data-i18n="v3Text">Les glaces sont fabriquées sur place, en petites quantités, par les deux frères fondateurs. De la casserole à la vitrine, sans intermédiaire.</p>
         </article>
       </div>
     </div>
@@ -1501,14 +1571,14 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     <div class="wrap histoire-grid">
       <div class="histoire-art reveal" aria-hidden="true">
         <div class="big-oe">ö</div>
-        <p class="cartouche">Deux trémas, un voyage, une boutique à Dijon.</p>
+        <p class="cartouche" data-i18n="cartouche">Deux trémas, un voyage, une boutique à Dijon.</p>
       </div>
       <div class="histoire-txt reveal">
-        <p class="kicker">Notre histoire</p>
-        <h2 id="histoire-titre">Deux frères, un mot finnois, <em>une envie de glace.</em></h2>
-        <p>Tout commence par un voyage dans le Nord, en Finlande, où les deux frères découvrent une autre façon de faire la glace : simple, dense, sans artifices. Là-bas, un mot revient partout sur les vitrines — <strong>jäätelö</strong>.</p>
-        <p>De retour en Bourgogne, ils s'installent place de la République, à Dijon, avec cette idée en tête : retrouver ce goût-là, avec des ingrédients d'ici et le savoir-faire d'artisans. Le nom est resté, les trémas aussi.</p>
-        <p class="signature">— Les deux frères, fondateurs de Jäätelö</p>
+        <p class="kicker" data-i18n="storyKicker">Notre histoire</p>
+        <h2 id="histoire-titre" data-i18n-html="storyTitle">Deux frères, un mot finnois, <em>une envie de glace.</em></h2>
+        <p data-i18n-html="storyP1">Tout commence par un voyage dans le Nord, en Finlande, où les deux frères découvrent une autre façon de faire la glace : simple, dense, sans artifices. Là-bas, un mot revient partout sur les vitrines — <strong>jäätelö</strong>.</p>
+        <p data-i18n="storyP2">De retour en Bourgogne, ils s'installent place de la République, à Dijon, avec cette idée en tête : retrouver ce goût-là, avec des ingrédients d'ici et le savoir-faire d'artisans. Le nom est resté, les trémas aussi.</p>
+        <p class="signature" data-i18n="signature">— Les deux frères, fondateurs de Jäätelö</p>
       </div>
     </div>
   </section>
@@ -1523,33 +1593,33 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="kicker">La boutique</p>
-          <h2 id="boutique-titre">Passez nous voir</h2>
+          <p class="kicker" data-i18n="shopKicker">La boutique</p>
+          <h2 id="boutique-titre" data-i18n="shopTitle">Passez nous voir</h2>
         </div>
-        <p class="lede">Notre boutique-atelier place de la République, en plein centre de Dijon : les glaces y sont fabriquées sur place, en petites quantités, à déguster sur place ou à emporter.</p>
+        <p class="lede" data-i18n="shopLede">Notre boutique-atelier place de la République, en plein centre de Dijon : les glaces y sont fabriquées sur place, en petites quantités, à déguster sur place ou à emporter.</p>
       </div>
       <!-- Bloc pratique : c'est ici qu'arrive « Nous trouver » (#adresse),
            directement sur l'adresse, les horaires et l'itinéraire. -->
       <div class="boutique-card reveal" id="adresse">
         <div>
-          <h3 class="adresse-titre">Adresse &amp; horaires</h3>
+          <h3 class="adresse-titre" data-i18n="addressTitle">Adresse &amp; horaires</h3>
           <p class="adresse">22 place de la République<br>21000 Dijon</p>
           <div class="boutique-cta">
-            <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=22+place+de+la+R%C3%A9publique+21000+Dijon" target="_blank" rel="noopener">Itinéraire <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=22+place+de+la+R%C3%A9publique+21000+Dijon" target="_blank" rel="noopener"><span data-i18n="directions">Itinéraire</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="boutique-infos">
           <div class="info-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <div><b>Horaires</b><span>À confirmer — ils seront affichés ici dès l'ouverture.</span></div>
+            <div><b data-i18n="hoursTitle">Horaires</b><span data-i18n="hoursText">À confirmer — ils seront affichés ici dès l'ouverture.</span></div>
           </div>
           <div class="info-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <div><b>En plein centre</b><span>Place de la République, à deux pas des rues piétonnes.</span></div>
+            <div><b data-i18n="centreTitle">En plein centre</b><span data-i18n="centreText">Place de la République, à deux pas des rues piétonnes.</span></div>
           </div>
           <div class="info-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.2 6a4.5 4.5 0 0 1-7.6 0L7 3Z"/><path d="M12 13.5V20M8.5 20h7"/></svg>
-            <div><b>Sur place ou à emporter</b><span>Cornet, pot, ou bac à partager à la maison.</span></div>
+            <div><b data-i18n="takeawayTitle">Sur place ou à emporter</b><span data-i18n="takeawayText">Cornet, pot, ou bac à partager à la maison.</span></div>
           </div>
         </div>
       </div>
@@ -1567,31 +1637,403 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       <div class="footer-brand">
         <img src="assets/mascotte.webp" alt="" width="2528" height="928">
         <p class="name">Jäätelö</p>
-        <p>Glaces artisanales maison, inspiration finlandaise, au cœur de Dijon.</p>
+        <p data-i18n="footerBrand">Glaces artisanales maison, inspiration finlandaise, au cœur de Dijon.</p>
       </div>
-      <nav aria-label="Pied de page">
-        <h3>Explorer</h3>
+      <nav aria-label="Pied de page" data-i18n-aria="footerNavAria">
+        <h3 data-i18n="explore">Explorer</h3>
         <ul class="footer-links">
-          <li><a href="#parfums">Parfums</a></li>
-          <li><a href="#savoir-faire">Savoir-faire</a></li>
-          <li><a href="#histoire">Histoire</a></li>
-          <li><a href="#boutique">Boutique</a></li>
+          <li><a href="#parfums" data-i18n="navFlavours">Parfums</a></li>
+          <li><a href="#savoir-faire" data-i18n="navCraft">Savoir-faire</a></li>
+          <li><a href="#histoire" data-i18n="navStory">Histoire</a></li>
+          <li><a href="#boutique" data-i18n="navShop">Boutique</a></li>
         </ul>
       </nav>
       <div>
-        <h3>La boutique</h3>
+        <h3 data-i18n="shopKicker">La boutique</h3>
         <ul class="footer-links">
           <li><a href="#adresse">22 place de la République, Dijon</a></li>
-          <li><a href="#adresse">Horaires à confirmer</a></li>
+          <li><a href="#adresse" data-i18n="hoursTbc">Horaires à confirmer</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© Jäätelö — Dijon. Se prononce « ya-té-leu ».</span>
-      <span class="proto">Prototype V1 — accueil</span>
+      <span data-i18n="footerBottom">© Jäätelö — Dijon. Se prononce « ya-té-leu ».</span>
+      <span class="proto" data-i18n="proto">Prototype V1 — accueil</span>
     </div>
   </div>
 </footer>
+
+<script>
+/* ============================================================
+   Langues : français (défaut), anglais, coréen.
+   Sélecteur FR / EN / 한국어 dans le header, choix mémorisé
+   (localStorage "jaatelo-lang"), attribut lang mis à jour.
+   Les textes statiques portent data-i18n / data-i18n-html /
+   data-i18n-aria / data-i18n-alt ; le cornet interactif lit ses
+   messages, les noms de parfums affichés et les 25 noms de
+   combos dans ce même dictionnaire (voir window.JAATELO_I18N).
+   Le nom Jäätelö et l'adresse restent identiques partout.
+   ============================================================ */
+(function(){
+  "use strict";
+  var DICT = {
+    fr: {
+      title:"Jäätelö — Glaces artisanales à Dijon",
+      metaDesc:"Jäätelö — glaces artisanales maison à Dijon, sans arôme artificiel, sans colorant, sans conservateur. Prototype d'accueil V1.",
+      skip:"Aller au contenu",
+      logoAria:"Jäätelö — retour en haut",
+      logoSub:"Glaces · Dijon",
+      navAria:"Navigation principale",
+      navFlavours:"Parfums", navCraft:"Savoir-faire", navStory:"Histoire", navShop:"Boutique",
+      findUs:"Nous trouver", langLabel:"Langue",
+      menuOpen:"Ouvrir le menu", menuClose:"Fermer le menu",
+      pron:'<span class="dot" aria-hidden="true"></span> Se prononce <em>« ya-té-leu »</em> — glace, en finnois',
+      promise:"Des glaces artisanales faites maison à Dijon, <strong>sans arôme artificiel, sans colorant, sans conservateur.</strong> Juste le goût des ingrédients.",
+      seeFlavours:"Voir les parfums",
+      metaIngredients:"Ingrédients choisis, rien d'artificiel",
+      metaBrothers:"Par deux frères",
+      mascotAlt:"Le logo Jäätelö : un pingouin qui nage vers la droite entre une vague rose et une vague bleu clair, lunettes et écharpe roses",
+      sticker:"<small>Fait maison</small><br>à Dijon",
+      bandeau:"Sans arôme artificiel <i>✦</i> Sans colorant <i>✦</i> Sans conservateur <i>✦</i> Fait maison <i>✦</i> Inspiration finlandaise <i>✦</i>",
+      menuKicker:"La carte",
+      flavoursTitle:"Parfums <em>signatures</em>",
+      flavoursLede:"Cinq parfums pour commencer. Touchez une carte pour composer votre cornet — jusqu'à trois boules, et chaque combo a son nom.",
+      fMyrtille:"Myrtille",
+      dMyrtille:"Baies nordiques écrasées à la main, pointe d'acidité, finale fraîche comme un lac le matin.",
+      fFraise:"Fraise Arctique",
+      dFraise:"Fraise mûre et crème épaisse. Le rose vient du fruit, jamais d'un colorant.",
+      fCreme:"Crème Glaciaire",
+      dCreme:"Notre base : lait, crème, un soupçon de vanille. Dense, lente à fondre.",
+      fChoco:"Choco",
+      dChoco:"Cacao intense, amertume nette, texture fondante. Pour les puristes.",
+      fCaramel:"Brun Caramel",
+      dCaramel:"Caramel cuit à la casserole jusqu'au brun, beurre salé en fin de bouche.",
+      tagSignature:"Signature", tagClassic:"Classique", tagIndulgent:"Gourmand",
+      protoNote:"Carte prototype — parfums définitifs et prix à valider avant ouverture.",
+      coneTitle:"Votre cornet",
+      hintDefault:"Touchez les parfums pour empiler vos boules.",
+      hintFull:"Cornet complet — touchez un parfum pour le retirer.",
+      coneEmpty:"Le cornet attend sa première boule…",
+      comboEmpty:"À vous de composer",
+      reset:"Recommencer",
+      compMore1:" — encore 1 boule possible.",
+      compMoreN:" — encore {n} boules possibles.",
+      compFull:" — cornet complet, bon choix.",
+      rejectFull:"Trois boules, c'est déjà un beau cornet — retirez-en une pour changer.",
+      quoteOpen:"« ", quoteClose:" »",
+      craftTitle:"Rien de caché,<br><em>rien d'ajouté.</em>",
+      craftLede:"Trois engagements, tenus à chaque fournée, dans notre atelier dijonnais.",
+      v1Title:"Des ingrédients choisis",
+      v1Text:"Lait, crème, fruits, cacao : chaque ingrédient est sélectionné pour son goût, pas pour son rendement. Si un fruit n'est pas bon, le parfum attend.",
+      v2Title:"Rien d'artificiel",
+      v2Text:"Aucun arôme artificiel, aucun colorant, aucun conservateur. La couleur d'une boule est celle de ce qu'il y a dedans — c'est notre seul argument.",
+      v3Title:"Fait maison, par nous",
+      v3Text:"Les glaces sont fabriquées sur place, en petites quantités, par les deux frères fondateurs. De la casserole à la vitrine, sans intermédiaire.",
+      cartouche:"Deux trémas, un voyage, une boutique à Dijon.",
+      storyKicker:"Notre histoire",
+      storyTitle:"Deux frères, un mot finnois, <em>une envie de glace.</em>",
+      storyP1:"Tout commence par un voyage dans le Nord, en Finlande, où les deux frères découvrent une autre façon de faire la glace : simple, dense, sans artifices. Là-bas, un mot revient partout sur les vitrines — <strong>jäätelö</strong>.",
+      storyP2:"De retour en Bourgogne, ils s'installent place de la République, à Dijon, avec cette idée en tête : retrouver ce goût-là, avec des ingrédients d'ici et le savoir-faire d'artisans. Le nom est resté, les trémas aussi.",
+      signature:"— Les deux frères, fondateurs de Jäätelö",
+      shopKicker:"La boutique",
+      shopTitle:"Passez nous voir",
+      shopLede:"Notre boutique-atelier place de la République, en plein centre de Dijon : les glaces y sont fabriquées sur place, en petites quantités, à déguster sur place ou à emporter.",
+      addressTitle:"Adresse & horaires",
+      directions:"Itinéraire",
+      hoursTitle:"Horaires",
+      hoursText:"À confirmer — ils seront affichés ici dès l'ouverture.",
+      centreTitle:"En plein centre",
+      centreText:"Place de la République, à deux pas des rues piétonnes.",
+      takeawayTitle:"Sur place ou à emporter",
+      takeawayText:"Cornet, pot, ou bac à partager à la maison.",
+      footerBrand:"Glaces artisanales maison, inspiration finlandaise, au cœur de Dijon.",
+      footerNavAria:"Pied de page",
+      explore:"Explorer",
+      hoursTbc:"Horaires à confirmer",
+      footerBottom:"© Jäätelö — Dijon. Se prononce « ya-té-leu ».",
+      proto:"Prototype V1 — accueil",
+      flavors:{"Myrtille":"Myrtille","Fraise Arctique":"Fraise Arctique","Crème Glaciaire":"Crème Glaciaire","Choco":"Choco","Brun Caramel":"Brun Caramel"},
+      combos:{
+        "myrtille":"Lac de Minuit","fraise":"Rosée Arctique","creme":"Première Neige",
+        "choco":"Nuit Polaire","caramel":"Soleil de Minuit",
+        "myrtille+fraise":"Baies du Fjord","myrtille+creme":"Voile de Givre",
+        "myrtille+choco":"Forêt Bleue","myrtille+caramel":"Rive du Soir",
+        "fraise+creme":"Neige Rosée","fraise+choco":"Velours du Nord",
+        "fraise+caramel":"Éclat d'Ambre","creme+choco":"Équinoxe",
+        "creme+caramel":"Or Blanc","choco+caramel":"Foyer d'Hiver",
+        "myrtille+fraise+creme":"Baies des Neiges",
+        "myrtille+fraise+choco":"Sous-Bois Sauvage",
+        "myrtille+fraise+caramel":"Récolte d'Automne",
+        "myrtille+creme+choco":"Clairière Gelée",
+        "myrtille+creme+caramel":"Lumière du Lac",
+        "myrtille+choco+caramel":"Nuit Ambrée",
+        "fraise+creme+choco":"Aube Polaire",
+        "fraise+creme+caramel":"Printemps Boréal",
+        "fraise+choco+caramel":"Veillée au Chalet",
+        "creme+choco+caramel":"Heure Dorée",
+        "_fallback":"Création du Nord"
+      }
+    },
+    en: {
+      title:"Jäätelö — Artisanal ice cream in Dijon",
+      metaDesc:"Jäätelö — homemade artisanal ice cream in Dijon, with no artificial flavourings, no colourings and no preservatives.",
+      skip:"Skip to content",
+      logoAria:"Jäätelö — back to top",
+      logoSub:"Ice cream · Dijon",
+      navAria:"Main navigation",
+      navFlavours:"Flavours", navCraft:"Craft", navStory:"Our story", navShop:"Shop",
+      findUs:"Find us", langLabel:"Language",
+      menuOpen:"Open menu", menuClose:"Close menu",
+      pron:'<span class="dot" aria-hidden="true"></span> Pronounced <em>“yah-teh-leh”</em> — Finnish for ice cream',
+      promise:"Homemade artisanal ice cream in Dijon, <strong>with no artificial flavourings, no colourings and no preservatives.</strong> Just the taste of the ingredients.",
+      seeFlavours:"See the flavours",
+      metaIngredients:"Carefully chosen ingredients, nothing artificial",
+      metaBrothers:"By two brothers",
+      mascotAlt:"The Jäätelö logo: a penguin swimming to the right between a pink wave and a pale blue wave, wearing pink goggles and a pink scarf",
+      sticker:"<small>Homemade</small><br>in Dijon",
+      bandeau:"No artificial flavourings <i>✦</i> No colourings <i>✦</i> No preservatives <i>✦</i> Homemade <i>✦</i> Finnish-inspired <i>✦</i>",
+      menuKicker:"The menu",
+      flavoursTitle:"Signature <em>flavours</em>",
+      flavoursLede:"Five flavours to start with. Tap a card to build your cone — up to three scoops, and every combination has its own name.",
+      fMyrtille:"Blueberry",
+      dMyrtille:"Hand-crushed Nordic berries, a hint of tartness, and a fresh finish like a lake in the morning.",
+      fFraise:"Arctic Strawberry",
+      dFraise:"Ripe strawberries and thick cream. The pink comes from the fruit, never from colouring.",
+      fCreme:"Glacial Cream",
+      dCreme:"Our base: milk, cream and a touch of vanilla. Dense and slow to melt.",
+      fChoco:"Choco",
+      dChoco:"Intense cocoa, clean bitterness, a melting texture. For purists.",
+      fCaramel:"Brown Caramel",
+      dCaramel:"Caramel cooked in the pan until deep brown, with salted butter in the finish.",
+      tagSignature:"Signature", tagClassic:"Classic", tagIndulgent:"Indulgent",
+      protoNote:"Prototype menu — final flavours and prices to be confirmed before opening.",
+      coneTitle:"Your cone",
+      hintDefault:"Tap the flavours to stack your scoops.",
+      hintFull:"Cone full — tap a flavour to remove it.",
+      coneEmpty:"The cone is waiting for its first scoop…",
+      comboEmpty:"Your turn to create",
+      reset:"Start again",
+      compMore1:" — room for 1 more scoop.",
+      compMoreN:" — room for {n} more scoops.",
+      compFull:" — a complete cone, great choice.",
+      rejectFull:"Three scoops already make a fine cone — remove one to change it.",
+      quoteOpen:"“", quoteClose:"”",
+      craftTitle:"Nothing hidden,<br><em>nothing added.</em>",
+      craftLede:"Three commitments, kept with every batch, in our Dijon workshop.",
+      v1Title:"Carefully chosen ingredients",
+      v1Text:"Milk, cream, fruit, cocoa: every ingredient is chosen for its flavour, not its yield. If a fruit isn't good enough, that flavour waits.",
+      v2Title:"Nothing artificial",
+      v2Text:"No artificial flavourings, no colourings, no preservatives. A scoop's colour is the colour of what's inside it — that's our only argument.",
+      v3Title:"Made in-house, by us",
+      v3Text:"Our ice cream is made on site, in small batches, by the two founding brothers. From the pan to the display, with no middleman.",
+      cartouche:"Two umlauts, one journey, one shop in Dijon.",
+      storyKicker:"Our story",
+      storyTitle:"Two brothers, a Finnish word, <em>a craving for ice cream.</em>",
+      storyP1:"It all began with a trip north to Finland, where the two brothers discovered another way of making ice cream: simple, dense and free of artifice. There, one word appeared in every shop window — <strong>jäätelö</strong>.",
+      storyP2:"Back in Burgundy, they settled on Place de la République in Dijon with one idea in mind: to recapture that taste, with local ingredients and an artisan's craft. The name stayed — umlauts and all.",
+      signature:"— The two brothers, founders of Jäätelö",
+      shopKicker:"The shop",
+      shopTitle:"Come and see us",
+      shopLede:"Our workshop-shop on Place de la République, in the heart of Dijon: ice cream made on site in small batches, to enjoy here or take away.",
+      addressTitle:"Address & hours",
+      directions:"Directions",
+      hoursTitle:"Hours",
+      hoursText:"To be confirmed — they'll be shown here as soon as we open.",
+      centreTitle:"Right in the centre",
+      centreText:"Place de la République, a stone's throw from the pedestrian streets.",
+      takeawayTitle:"Eat in or take away",
+      takeawayText:"A cone, a tub, or a larger tub to share at home.",
+      footerBrand:"Artisanal homemade ice cream with a Finnish inspiration, in the heart of Dijon.",
+      footerNavAria:"Footer",
+      explore:"Explore",
+      hoursTbc:"Hours to be confirmed",
+      footerBottom:"© Jäätelö — Dijon. Pronounced “yah-teh-leh”.",
+      proto:"Prototype V1 — home",
+      flavors:{"Myrtille":"Blueberry","Fraise Arctique":"Arctic Strawberry","Crème Glaciaire":"Glacial Cream","Choco":"Choco","Brun Caramel":"Brown Caramel"},
+      combos:{
+        "myrtille":"Midnight Lake","fraise":"Arctic Dew","creme":"First Snow",
+        "choco":"Polar Night","caramel":"Midnight Sun",
+        "myrtille+fraise":"Fjord Berries","myrtille+creme":"Veil of Frost",
+        "myrtille+choco":"Blue Forest","myrtille+caramel":"Evening Shore",
+        "fraise+creme":"Pink Snow","fraise+choco":"Northern Velvet",
+        "fraise+caramel":"Amber Glow","creme+choco":"Equinox",
+        "creme+caramel":"White Gold","choco+caramel":"Winter Hearth",
+        "myrtille+fraise+creme":"Snow Berries",
+        "myrtille+fraise+choco":"Wild Undergrowth",
+        "myrtille+fraise+caramel":"Autumn Harvest",
+        "myrtille+creme+choco":"Frozen Clearing",
+        "myrtille+creme+caramel":"Lake Light",
+        "myrtille+choco+caramel":"Amber Night",
+        "fraise+creme+choco":"Polar Dawn",
+        "fraise+creme+caramel":"Boreal Spring",
+        "fraise+choco+caramel":"Evening at the Chalet",
+        "creme+choco+caramel":"Golden Hour",
+        "_fallback":"Northern Creation"
+      }
+    },
+    ko: {
+      title:"Jäätelö — 디종의 수제 아이스크림",
+      metaDesc:"Jäätelö — 디종에서 직접 만드는 수제 아이스크림. 인공 향료, 색소, 보존제를 넣지 않습니다.",
+      skip:"콘텐츠로 건너뛰기",
+      logoAria:"Jäätelö — 맨 위로 돌아가기",
+      logoSub:"아이스크림 · 디종",
+      navAria:"주요 메뉴",
+      navFlavours:"맛", navCraft:"장인 정신", navStory:"이야기", navShop:"매장",
+      findUs:"오시는 길", langLabel:"언어 선택",
+      menuOpen:"메뉴 열기", menuClose:"메뉴 닫기",
+      pron:'<span class="dot" aria-hidden="true"></span> 발음은 <em>«야테뢰»</em> — 핀란드어로 아이스크림',
+      promise:"디종에서 직접 만드는 수제 아이스크림. <strong>인공 향료도, 색소도, 보존제도 넣지 않습니다.</strong> 재료 본연의 맛만 담았습니다.",
+      seeFlavours:"맛 보러 가기",
+      metaIngredients:"엄선한 재료, 인공 첨가물 없이",
+      metaBrothers:"두 형제가 만듭니다",
+      mascotAlt:"Jäätelö 로고: 분홍색 파도와 연한 파란색 파도 사이에서 오른쪽으로 헤엄치는 펭귄, 분홍색 고글과 목도리를 하고 있습니다",
+      sticker:"<small>디종에서</small><br>직접 만듭니다",
+      bandeau:"인공 향료 없이 <i>✦</i> 색소 없이 <i>✦</i> 보존제 없이 <i>✦</i> 직접 제조 <i>✦</i> 핀란드에서 영감 <i>✦</i>",
+      menuKicker:"메뉴",
+      flavoursTitle:"시그니처 <em>맛</em>",
+      flavoursLede:"먼저 다섯 가지 맛으로 시작합니다. 카드를 눌러 콘을 만들어 보세요. 최대 세 스쿱까지, 조합마다 이름이 있습니다.",
+      fMyrtille:"블루베리",
+      dMyrtille:"북유럽 베리를 손으로 으깨 만들었습니다. 살짝 새콤하고, 아침 호수처럼 산뜻한 끝맛이 납니다.",
+      fFraise:"아크틱 딸기",
+      dFraise:"잘 익은 딸기와 진한 크림. 분홍빛은 색소가 아닌 딸기에서 옵니다.",
+      fCreme:"글레이셜 크림",
+      dCreme:"기본이 되는 맛입니다. 우유와 크림, 은은한 바닐라. 묵직하고 천천히 녹습니다.",
+      fChoco:"초코",
+      dChoco:"진한 카카오, 깔끔한 쌉싸름함, 부드럽게 녹는 질감. 본연의 맛을 좋아하는 분께.",
+      fCaramel:"브라운 캐러멜",
+      dCaramel:"냄비에서 짙은 갈색이 될 때까지 끓인 캐러멜, 끝맛에는 가염 버터의 풍미가 남습니다.",
+      tagSignature:"시그니처", tagClassic:"클래식", tagIndulgent:"리치한 맛",
+      protoNote:"프로토타입 메뉴입니다. 최종 맛과 가격은 오픈 전에 확정됩니다.",
+      coneTitle:"내 콘",
+      hintDefault:"맛을 눌러 스쿱을 쌓아 보세요.",
+      hintFull:"콘이 가득 찼습니다. 맛을 누르면 뺄 수 있어요.",
+      coneEmpty:"콘에 첫 스쿱을 올려 보세요…",
+      comboEmpty:"직접 조합해 보세요",
+      reset:"다시 시작",
+      compMore1:" — 1스쿱 더 올릴 수 있어요.",
+      compMoreN:" — {n}스쿱 더 올릴 수 있어요.",
+      compFull:" — 콘이 완성됐어요. 좋은 선택이에요!",
+      rejectFull:"세 스쿱이면 이미 든든한 콘입니다. 바꾸려면 하나를 빼 주세요.",
+      quoteOpen:"“", quoteClose:"”",
+      craftTitle:"숨기는 것도,<br><em>더하는 것도 없습니다.</em>",
+      craftLede:"디종 작업장에서 만드는 모든 배치마다 지키는 세 가지 약속입니다.",
+      v1Title:"엄선한 재료",
+      v1Text:"우유, 크림, 과일, 카카오까지. 모든 재료는 수율이 아닌 맛으로 고릅니다. 과일이 좋지 않으면 그 맛은 기다립니다.",
+      v2Title:"인공 첨가물 없이",
+      v2Text:"인공 향료도, 색소도, 보존제도 없습니다. 스쿱의 색은 그 안에 든 재료의 색 그대로입니다. 그것이 저희의 유일한 설명입니다.",
+      v3Title:"저희가 직접 만듭니다",
+      v3Text:"아이스크림은 창업한 두 형제가 매장에서 소량씩 직접 만듭니다. 냄비에서 진열장까지, 중간 단계 없이 이어집니다.",
+      cartouche:"움라우트 두 개, 하나의 여행, 디종의 가게 하나.",
+      storyKicker:"이야기",
+      storyTitle:"두 형제, 핀란드어 단어 하나, <em>그리고 아이스크림에 대한 열망.</em>",
+      storyP1:"모든 것은 핀란드로 떠난 북쪽 여행에서 시작됐습니다. 두 형제는 그곳에서 단순하고 묵직하며 꾸밈없는, 또 다른 아이스크림 만드는 법을 만났습니다. 그곳에서는 가게마다 같은 단어가 보였습니다. 바로 <strong>jäätelö</strong>입니다.",
+      storyP2:"부르고뉴로 돌아온 두 형제는 디종 레퓌블리크 광장에 자리 잡았습니다. 이곳의 재료와 장인의 손길로 그 맛을 다시 만들겠다는 생각 하나로요. 이름도, 움라우트도 그대로 남았습니다.",
+      signature:"— Jäätelö를 만든 두 형제",
+      shopKicker:"매장",
+      shopTitle:"놀러 오세요",
+      shopLede:"디종 중심 레퓌블리크 광장에 있는 작업장 겸 매장입니다. 소량씩 직접 만든 아이스크림을 매장에서 드시거나 포장해 가실 수 있습니다.",
+      addressTitle:"주소와 영업시간",
+      directions:"길 찾기",
+      hoursTitle:"영업시간",
+      hoursText:"확정 예정입니다. 오픈하면 이곳에 안내하겠습니다.",
+      centreTitle:"중심가에 있어요",
+      centreText:"레퓌블리크 광장, 보행자 거리에서 몇 걸음 거리입니다.",
+      takeawayTitle:"매장에서도, 포장도",
+      takeawayText:"콘으로, 컵으로, 또는 집에서 나눠 먹을 큰 통으로도 좋습니다.",
+      footerBrand:"핀란드에서 영감을 받은 수제 아이스크림, 디종의 중심에서 만납니다.",
+      footerNavAria:"하단 메뉴",
+      explore:"둘러보기",
+      hoursTbc:"영업시간 확정 예정",
+      footerBottom:"© Jäätelö — 디종. 발음은 «야테뢰»입니다.",
+      proto:"프로토타입 V1 — 홈",
+      flavors:{"Myrtille":"블루베리","Fraise Arctique":"아크틱 딸기","Crème Glaciaire":"글레이셜 크림","Choco":"초코","Brun Caramel":"브라운 캐러멜"},
+      combos:{
+        "myrtille":"한밤의 호수","fraise":"북극의 이슬","creme":"첫눈",
+        "choco":"극야","caramel":"백야의 태양",
+        "myrtille+fraise":"피오르의 베리","myrtille+creme":"서리의 베일",
+        "myrtille+choco":"푸른 숲","myrtille+caramel":"저녁의 호숫가",
+        "fraise+creme":"분홍 눈","fraise+choco":"북쪽의 벨벳",
+        "fraise+caramel":"호박빛 반짝임","creme+choco":"낮과 밤",
+        "creme+caramel":"하얀 황금","choco+caramel":"겨울 난로",
+        "myrtille+fraise+creme":"눈 속의 베리",
+        "myrtille+fraise+choco":"야생의 숲",
+        "myrtille+fraise+caramel":"가을 수확",
+        "myrtille+creme+choco":"얼어붙은 빈터",
+        "myrtille+creme+caramel":"호수의 빛",
+        "myrtille+choco+caramel":"호박빛 밤",
+        "fraise+creme+choco":"극지의 새벽",
+        "fraise+creme+caramel":"북쪽의 봄",
+        "fraise+choco+caramel":"산장의 저녁",
+        "creme+choco+caramel":"황금빛 시간",
+        "_fallback":"북쪽의 창작"
+      }
+    }
+  };
+
+  var current = "fr";
+  function t(key){
+    var d = DICT[current] || DICT.fr;
+    return (key in d) ? d[key] : (DICT.fr[key] || key);
+  }
+  window.JAATELO_I18N = {
+    get lang(){ return current; },
+    t: t,
+    flavorName: function(internal){
+      var d = DICT[current] || DICT.fr;
+      return (d.flavors && d.flavors[internal]) || internal;
+    },
+    comboName: function(key){
+      var d = DICT[current] || DICT.fr;
+      return (d.combos && (d.combos[key] || d.combos._fallback)) || key;
+    }
+  };
+
+  function applyLang(lang){
+    if(lang !== "fr" && lang !== "en" && lang !== "ko") lang = "fr";
+    current = lang;
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content", t("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+      el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+    });
+    document.querySelectorAll(".lang-switch button").forEach(function(btn){
+      btn.setAttribute("aria-pressed",
+        btn.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    var burger = document.getElementById("burger");
+    if(burger){
+      burger.setAttribute("aria-label",
+        burger.getAttribute("aria-expanded") === "true" ? t("menuClose") : t("menuOpen"));
+    }
+    try{ window.localStorage.setItem("jaatelo-lang", lang); }catch(e){}
+    /* Le cornet (messages, composition, nom du combo) suit la langue. */
+    if(typeof window.__jaateloRefreshCornet === "function"){
+      window.__jaateloRefreshCornet();
+    }
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      applyLang(btn.getAttribute("data-lang"));
+    });
+  });
+
+  var saved = null;
+  try{ saved = window.localStorage.getItem("jaatelo-lang"); }catch(e){}
+  applyLang(saved || "fr");
+})();
+</script>
 
 <script>
 (function(){
@@ -1603,12 +2045,14 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   burger.addEventListener("click", function(){
     var open = menu.classList.toggle("open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    burger.setAttribute("aria-label",
+      window.JAATELO_I18N.t(open ? "menuClose" : "menuOpen"));
   });
   menu.addEventListener("click", function(e){
     if(e.target.tagName === "A"){
       menu.classList.remove("open");
       burger.setAttribute("aria-expanded","false");
+      burger.setAttribute("aria-label", window.JAATELO_I18N.t("menuOpen"));
     }
   });
 
@@ -1747,6 +2191,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       .join("+");
   }
   function comboNameFor(names){
+    if(window.JAATELO_I18N) return window.JAATELO_I18N.comboName(comboKey(names));
     return COMBOS[comboKey(names)] || FALLBACK_NAME;
   }
 
@@ -1771,21 +2216,22 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   var cardByName = {};
   cards.forEach(function(card){ cardByName[card.dataset.name] = card; });
 
-  var HINT_DEFAULT = "Touchez les parfums pour empiler vos boules.";
-  var HINT_FULL = "Cornet complet — touchez un parfum pour le retirer.";
+  function hintDefault(){ return window.JAATELO_I18N.t("hintDefault"); }
+  function hintFull(){ return window.JAATELO_I18N.t("hintFull"); }
   var shownName = comboNameEl.textContent;
   var nameSwapTimer = null;
   var messageTimer = null;
 
   function compositionText(){
     if(chosen.length === 0) return "";
-    var text = chosen.join(" + ");
+    var i18n = window.JAATELO_I18N;
+    var text = chosen.map(function(n){ return i18n.flavorName(n); }).join(" + ");
     if(chosen.length < MAX){
       var left = MAX - chosen.length;
-      text += " — encore " + left + " boule" + (left > 1 ? "s" : "") +
-              " possible" + (left > 1 ? "s" : "") + ".";
+      text += (left > 1 ? i18n.t("compMoreN").replace("{n}", left)
+                        : i18n.t("compMore1"));
     } else {
-      text += " — cornet complet, bon choix.";
+      text += i18n.t("compFull");
     }
     return text;
   }
@@ -1830,11 +2276,12 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     cornet.classList.toggle("is-full", n === MAX);
     stage.dataset.count = n;
     emptyEl.classList.toggle("gone", n > 0);
-    hintEl.textContent = n === MAX ? HINT_FULL : HINT_DEFAULT;
+    hintEl.textContent = n === MAX ? hintFull() : hintDefault();
     window.clearTimeout(messageTimer);
     listEl.textContent = compositionText();
-    if(n === 0) setComboName("À vous de composer", true);
-    else setComboName("« " + comboNameFor(chosen) + " »", false);
+    if(n === 0) setComboName(window.JAATELO_I18N.t("comboEmpty"), true);
+    else setComboName(window.JAATELO_I18N.t("quoteOpen") + comboNameFor(chosen) +
+                      window.JAATELO_I18N.t("quoteClose"), false);
     resetBtn.disabled = n === 0;
     cards.forEach(function(card){
       card.setAttribute("aria-pressed",
@@ -2278,8 +2725,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       window.setTimeout(function(){ cornet.classList.remove("shake"); }, 450);
     }
     window.clearTimeout(messageTimer);
-    listEl.textContent =
-      "Trois boules, c'est déjà un beau cornet — retirez-en une pour changer.";
+    listEl.textContent = window.JAATELO_I18N.t("rejectFull");
     messageTimer = window.setTimeout(function(){
       listEl.textContent = compositionText();
     }, 2200);
@@ -2294,6 +2740,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     });
   });
   resetBtn.addEventListener("click", resetCornet);
+  window.__jaateloRefreshCornet = function(){ updateUI(false); };
   updateUI(false);
 
   /* Révélation au scroll : fondu + montée douce, en cascade pour les
