@@ -960,6 +960,21 @@ html.jaatelo-loading #intro-loader{
   from{transform:scaleX(-1) translateY(0) rotate(0deg)}
   to{transform:scaleX(-1) translateY(-7px) rotate(.4deg)}
 }
+/* Mobile et tablette portrait : icebergs nettement réduits pour encadrer
+   la scène sans écraser la mascotte, la banquise ni le splash. La largeur
+   desktop (clamp 240px min) dépassait la moitié d'un écran de téléphone ;
+   ici ~148px à 390px de large, ~272px en tablette portrait. L'enfoncement
+   dans l'eau et le rentré vers les bords suivent la même proportion que
+   sur desktop (~24 % et ~-32 % de la largeur) pour garder la ligne d'eau.
+   Au-delà de 820px, le rendu desktop est inchangé. */
+@media (max-width:820px){
+  .loader-iceberg{
+    width:clamp(132px,38vw,272px);
+    bottom:calc(var(--water) - clamp(32px,9vw,64px));
+  }
+  .loader-half-left .loader-iceberg{left:clamp(-92px,-12vw,-46px)}
+  .loader-half-right .loader-iceberg{right:clamp(-92px,-12vw,-46px)}
+}
 
 /* ---------- Révélation douce au scroll ----------
    Activée par JS (html.js-anim) uniquement si IntersectionObserver est
