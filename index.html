@@ -4,11 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Jäätelö — glaces artisanales maison à Dijon, sans arôme artificiel, sans colorant, sans conservateur. Prototype d'accueil V1.">
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<meta name="description" content="Jäätelö, glaces artisanales maison à Dijon, place de la République, sans arôme artificiel, sans colorant, sans conservateur. Découvrez 5 parfums signatures !">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#4A2E2A">
+<meta name="application-name" content="Jäätelö">
+<meta name="apple-mobile-web-app-title" content="Jäätelö">
+<meta name="geo.region" content="FR-21">
+<meta name="geo.placename" content="Dijon">
+<link rel="canonical" href="https://drkumassan.github.io/Jaatelo/">
+<!-- Versions linguistiques : même page, langue choisie par ?lang=
+     (lu par le script ci-dessous et par le sélecteur FR / EN / 한국어). -->
+<link rel="alternate" hreflang="fr" href="https://drkumassan.github.io/Jaatelo/?lang=fr">
+<link rel="alternate" hreflang="en" href="https://drkumassan.github.io/Jaatelo/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://drkumassan.github.io/Jaatelo/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://drkumassan.github.io/Jaatelo/">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<!-- Seule la mascotte (hero + header) est préchargée : précharger aussi
+     le fond et l'iceberg de l'écran de chargement retarderait le LCP. -->
 <link rel="preload" as="image" href="assets/mascotte.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/glaciers.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/iceberg.webp" fetchpriority="high">
 <script>
 /* Écran de chargement : décidé avant le premier rendu pour éviter tout flash.
    Sans JavaScript, la classe n'est jamais ajoutée et le contenu reste visible.
@@ -18,8 +32,11 @@
     if(window.sessionStorage.getItem("jaatelo-intro-seen")) return;
   }catch(e){ /* stockage bloqué : l'animation se jouera simplement à chaque visite */ }
   try{
+    /* ?lang=fr|en|ko (liens hreflang) prime sur le choix mémorisé. */
+    var urlLang = new URLSearchParams(window.location.search).get("lang");
     var savedLang = window.localStorage.getItem("jaatelo-lang");
-    if(savedLang === "en" || savedLang === "ko") document.documentElement.lang = savedLang;
+    var lang = (urlLang === "fr" || urlLang === "en" || urlLang === "ko") ? urlLang : savedLang;
+    if(lang === "en" || lang === "ko") document.documentElement.lang = lang;
   }catch(e){}
   document.documentElement.classList.add("jaatelo-loading");
   window.setTimeout(function(){
@@ -29,18 +46,76 @@
   }, 2600);
 })();
 </script>
-<title>Jäätelö — Glaces artisanales à Dijon</title>
+<title>Glaces artisanales à Dijon | Jäätelö, fait maison</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jäätelö — Glaces artisanales à Dijon">
-<meta property="og:description" content="Des glaces artisanales faites maison à Dijon, sans arôme artificiel, sans colorant, sans conservateur.">
+<meta property="og:site_name" content="Jäätelö">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Glaces artisanales à Dijon | Jäätelö, fait maison">
+<meta property="og:description" content="Des glaces artisanales faites maison à Dijon, place de la République, sans arôme artificiel, sans colorant, sans conservateur.">
 <meta property="og:url" content="https://drkumassan.github.io/Jaatelo/">
 <meta property="og:image" content="https://drkumassan.github.io/Jaatelo/assets/partage-v2.jpg">
+<meta property="og:image:secure_url" content="https://drkumassan.github.io/Jaatelo/assets/partage-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jäätelö — le pingouin mascotte, lunettes et écharpe roses, glisse sur la glace entre des glaciers nordiques">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jäätelö — Glaces artisanales à Dijon">
-<meta name="twitter:description" content="Des glaces artisanales faites maison à Dijon, sans arôme artificiel, sans colorant, sans conservateur.">
+<meta name="twitter:title" content="Glaces artisanales à Dijon | Jäätelö, fait maison">
+<meta name="twitter:description" content="Des glaces artisanales faites maison à Dijon, place de la République, sans arôme artificiel, sans colorant, sans conservateur.">
 <meta name="twitter:image" content="https://drkumassan.github.io/Jaatelo/assets/partage-v2.jpg">
+<meta name="twitter:image:alt" content="Jäätelö — le pingouin mascotte, lunettes et écharpe roses, glisse sur la glace entre des glaciers nordiques">
+<!-- Données structurées : uniquement des faits affichés sur la page.
+     Ni prix, ni horaires, ni téléphone, ni avis : pas encore confirmés. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://drkumassan.github.io/Jaatelo/#site",
+      "url": "https://drkumassan.github.io/Jaatelo/",
+      "name": "Jäätelö",
+      "inLanguage": ["fr", "en", "ko"],
+      "publisher": { "@id": "https://drkumassan.github.io/Jaatelo/#boutique" }
+    },
+    {
+      "@type": "IceCreamShop",
+      "@id": "https://drkumassan.github.io/Jaatelo/#boutique",
+      "name": "Jäätelö",
+      "description": "Glaces artisanales faites maison à Dijon, inspiration finlandaise, sans arôme artificiel, sans colorant, sans conservateur. Fabriquées sur place, en petites quantités, par les deux frères fondateurs.",
+      "url": "https://drkumassan.github.io/Jaatelo/",
+      "image": "https://drkumassan.github.io/Jaatelo/assets/partage-v2.jpg",
+      "logo": "https://drkumassan.github.io/Jaatelo/assets/mascotte-logo.webp",
+      "servesCuisine": "Glaces artisanales",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "22 place de la République",
+        "postalCode": "21000",
+        "addressLocality": "Dijon",
+        "addressCountry": "FR"
+      },
+      "hasMenu": {
+        "@type": "Menu",
+        "name": "Parfums signatures",
+        "inLanguage": "fr",
+        "hasMenuSection": {
+          "@type": "MenuSection",
+          "name": "Parfums signatures",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Myrtille", "description": "Baies nordiques écrasées à la main, pointe d'acidité, finale fraîche comme un lac le matin." },
+            { "@type": "MenuItem", "name": "Fraise Arctique", "description": "Fraise mûre et crème épaisse. Le rose vient du fruit, jamais d'un colorant." },
+            { "@type": "MenuItem", "name": "Crème Glaciaire", "description": "Notre base : lait, crème, un soupçon de vanille. Dense, lente à fondre." },
+            { "@type": "MenuItem", "name": "Choco", "description": "Cacao intense, amertume nette, texture fondante. Pour les puristes." },
+            { "@type": "MenuItem", "name": "Brun Caramel", "description": "Caramel cuit à la casserole jusqu'au brun, beurre salé en fin de bouche." }
+          ]
+        }
+      }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
@@ -69,6 +144,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:6px}
 .skip{position:fixed;left:1rem;top:1rem;transform:translateY(-300%);background:var(--choco);color:var(--creme);padding:.7rem 1.1rem;z-index:200;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s ease}
 .skip:focus{transform:none}
+/* Texte lu par les lecteurs d'écran et les moteurs, invisible à l'œil :
+   porte le mot-clé du h1 sans changer le wordmark affiché. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3,.display{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 60,"WONK" 1;line-height:1.02;margin:0}
 p{margin:0}
@@ -511,7 +589,7 @@ section{padding:clamp(3.6rem,8vw,6.5rem) 0}
   display:flex;align-items:center;gap:.7rem;
 }
 .adresse-titre::before{content:"";width:34px;height:2px;background:var(--choco)}
-.adresse{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;line-height:1.25}
+.adresse{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;line-height:1.25;font-style:normal}
 .boutique-infos{display:grid;gap:1rem}
 .info-row{
   background:var(--creme);border:2px solid var(--choco);border-radius:20px;
@@ -1404,7 +1482,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     <div class="wrap hero-grid">
       <div>
         <p class="pron" data-i18n-html="pron"><span class="dot" aria-hidden="true"></span> Se prononce <em>« ya-té-leu »</em> — glace, en finnois</p>
-        <h1>J<span class="uml">ä</span><span class="uml">ä</span>tel<span class="uml">ö</span></h1>
+        <h1>J<span class="uml">ä</span><span class="uml">ä</span>tel<span class="uml">ö</span><span class="sr-only" data-i18n="h1Keyword"> — glaces artisanales maison à Dijon</span></h1>
         <p class="promise" data-i18n-html="promise">Des glaces artisanales faites maison à Dijon, <strong>sans arôme artificiel, sans colorant, sans conservateur.</strong> Juste le goût des ingrédients.</p>
         <div class="hero-ctas">
           <a class="btn btn-solid" href="#parfums"><span data-i18n="seeFlavours">Voir les parfums</span> <span class="arr" aria-hidden="true">→</span></a>
@@ -1479,31 +1557,31 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
         <div>
           <div class="flavor-grid" id="flavor-grid">
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Myrtille">
-              <img class="scoop" src="assets/myrtille.webp" alt="" width="640" height="636" loading="lazy">
+              <img class="scoop" src="assets/myrtille.webp" alt="Boule de glace artisanale Myrtille Jäätelö, aux baies nordiques" data-i18n-alt="altMyrtille" width="640" height="636" loading="lazy" decoding="async">
               <h3 data-i18n="fMyrtille">Myrtille</h3>
               <p data-i18n="dMyrtille">Baies nordiques écrasées à la main, pointe d'acidité, finale fraîche comme un lac le matin.</p>
               <span class="tag" data-i18n="tagSignature">Signature</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Fraise Arctique">
-              <img class="scoop" src="assets/fraise.webp" alt="" width="640" height="636" loading="lazy">
+              <img class="scoop" src="assets/fraise.webp" alt="Boule de glace artisanale Fraise Arctique Jäätelö, rose naturel du fruit" data-i18n-alt="altFraise" width="640" height="636" loading="lazy" decoding="async">
               <h3 data-i18n="fFraise">Fraise Arctique</h3>
               <p data-i18n="dFraise">Fraise mûre et crème épaisse. Le rose vient du fruit, jamais d'un colorant.</p>
               <span class="tag" data-i18n="tagSignature">Signature</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Crème Glaciaire">
-              <img class="scoop" src="assets/creme.webp" alt="" width="640" height="636" loading="lazy">
+              <img class="scoop" src="assets/creme.webp" alt="Boule de glace artisanale Crème Glaciaire Jäätelö, lait, crème et vanille" data-i18n-alt="altCreme" width="640" height="636" loading="lazy" decoding="async">
               <h3 data-i18n="fCreme">Crème Glaciaire</h3>
               <p data-i18n="dCreme">Notre base : lait, crème, un soupçon de vanille. Dense, lente à fondre.</p>
               <span class="tag" data-i18n="tagClassic">Classique</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Choco">
-              <img class="scoop" src="assets/choco.webp" alt="" width="640" height="636" loading="lazy">
+              <img class="scoop" src="assets/choco.webp" alt="Boule de glace artisanale Choco Jäätelö, au cacao intense" data-i18n-alt="altChoco" width="640" height="636" loading="lazy" decoding="async">
               <h3 data-i18n="fChoco">Choco</h3>
               <p data-i18n="dChoco">Cacao intense, amertume nette, texture fondante. Pour les puristes.</p>
               <span class="tag" data-i18n="tagClassic">Classique</span>
             </button>
             <button type="button" class="flavor reveal" aria-pressed="false" data-name="Brun Caramel">
-              <img class="scoop" src="assets/caramel.webp" alt="" width="640" height="636" loading="lazy">
+              <img class="scoop" src="assets/caramel.webp" alt="Boule de glace artisanale Brun Caramel Jäätelö, au beurre salé" data-i18n-alt="altCaramel" width="640" height="636" loading="lazy" decoding="async">
               <h3 data-i18n="fCaramel">Brun Caramel</h3>
               <p data-i18n="dCaramel">Caramel cuit à la casserole jusqu'au brun, beurre salé en fin de bouche.</p>
               <span class="tag" data-i18n="tagIndulgent">Gourmand</span>
@@ -1522,7 +1600,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
             <p class="cornet-empty" id="cornet-empty" aria-hidden="true" data-i18n="coneEmpty">Le cornet attend sa première boule…</p>
             <div class="stack" id="stack" aria-hidden="true"></div>
             <div class="cone-wrap" id="cone-wrap">
-              <img class="cone" src="assets/cornet.webp" alt="" width="640" height="1000">
+              <img class="cone" src="assets/cornet.webp" alt="Cornet gaufrette Jäätelö prêt à recevoir vos boules de glace artisanale" data-i18n-alt="altCone" width="640" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
           </div>
@@ -1614,7 +1692,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       <div class="boutique-card reveal" id="adresse">
         <div>
           <h3 class="adresse-titre" data-i18n="addressTitle">Adresse &amp; horaires</h3>
-          <p class="adresse">22 place de la République<br>21000 Dijon</p>
+          <address class="adresse">22 place de la République<br>21000 Dijon</address>
           <div class="boutique-cta">
             <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=22+place+de+la+R%C3%A9publique+21000+Dijon" target="_blank" rel="noopener"><span data-i18n="directions">Itinéraire</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
@@ -1646,7 +1724,7 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="assets/mascotte.webp" alt="" width="2528" height="928">
+        <img src="assets/mascotte.webp" alt="" width="2528" height="928" loading="lazy" decoding="async">
         <p class="name">Jäätelö</p>
         <p data-i18n="footerBrand">Glaces artisanales maison, inspiration finlandaise, au cœur de Dijon.</p>
       </div>
@@ -1689,8 +1767,10 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
   "use strict";
   var DICT = {
     fr: {
-      title:"Jäätelö — Glaces artisanales à Dijon",
-      metaDesc:"Jäätelö — glaces artisanales maison à Dijon, sans arôme artificiel, sans colorant, sans conservateur. Prototype d'accueil V1.",
+      title:"Glaces artisanales à Dijon | Jäätelö, fait maison",
+      metaDesc:"Jäätelö, glaces artisanales maison à Dijon, place de la République, sans arôme artificiel, sans colorant, sans conservateur. Découvrez 5 parfums signatures !",
+      ogDesc:"Des glaces artisanales faites maison à Dijon, place de la République, sans arôme artificiel, sans colorant, sans conservateur.",
+      h1Keyword:" — glaces artisanales maison à Dijon",
       skip:"Aller au contenu",
       logoAria:"Jäätelö — retour en haut",
       logoSub:"Glaces · Dijon",
@@ -1704,6 +1784,12 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       metaIngredients:"Ingrédients choisis, rien d'artificiel",
       metaBrothers:"Par deux frères",
       mascotAlt:"Le logo Jäätelö : un pingouin qui nage vers la droite entre une vague rose et une vague bleu clair, lunettes et écharpe roses",
+      altMyrtille:"Boule de glace artisanale Myrtille Jäätelö, aux baies nordiques",
+      altFraise:"Boule de glace artisanale Fraise Arctique Jäätelö, rose naturel du fruit",
+      altCreme:"Boule de glace artisanale Crème Glaciaire Jäätelö, lait, crème et vanille",
+      altChoco:"Boule de glace artisanale Choco Jäätelö, au cacao intense",
+      altCaramel:"Boule de glace artisanale Brun Caramel Jäätelö, au beurre salé",
+      altCone:"Cornet gaufrette Jäätelö prêt à recevoir vos boules de glace artisanale",
       sticker:"<small>Fait maison</small><br>à Dijon",
       bandeau:"Sans arôme artificiel <i>✦</i> Sans colorant <i>✦</i> Sans conservateur <i>✦</i> Fait maison <i>✦</i> Inspiration finlandaise <i>✦</i>",
       menuKicker:"La carte",
@@ -1786,8 +1872,10 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       }
     },
     en: {
-      title:"Jäätelö — Handmade ice cream in Dijon",
-      metaDesc:"Jäätelö — small-batch ice cream made by hand in Dijon. No artificial flavors, no added color, no preservatives.",
+      title:"Handmade ice cream in Dijon | Jäätelö",
+      metaDesc:"Jäätelö: small-batch handmade ice cream in Dijon, place de la République. No artificial flavours, colours or preservatives. Discover our 5 signature flavours!",
+      ogDesc:"Small-batch handmade ice cream in Dijon, place de la République. No artificial flavours, colours or preservatives.",
+      h1Keyword:" — handmade ice cream in Dijon",
       skip:"Skip to content",
       logoAria:"Jäätelö — back to top",
       logoSub:"Ice cream · Dijon",
@@ -1801,6 +1889,12 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       metaIngredients:"Real ingredients, nothing artificial",
       metaBrothers:"Made by two brothers",
       mascotAlt:"The Jäätelö logo: a penguin in pink glasses and a pink scarf, swimming right between a pink wave and a pale blue wave",
+      altMyrtille:"A scoop of Jäätelö Myrtille handmade ice cream with Nordic berries",
+      altFraise:"A scoop of Jäätelö Fraise Arctique handmade ice cream, naturally pink from the fruit",
+      altCreme:"A scoop of Jäätelö Crème Glaciaire handmade ice cream, milk, cream and vanilla",
+      altChoco:"A scoop of Jäätelö Choco handmade ice cream with intense cocoa",
+      altCaramel:"A scoop of Jäätelö Brun Caramel handmade ice cream with salted butter",
+      altCone:"A Jäätelö waffle cone ready for your scoops of handmade ice cream",
       sticker:"<small>Made by hand</small><br>in Dijon",
       bandeau:"No artificial flavors <i>✦</i> No added color <i>✦</i> No preservatives <i>✦</i> Made in-house <i>✦</i> Inspired by Finland <i>✦</i>",
       menuKicker:"The menu",
@@ -1883,8 +1977,10 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       }
     },
     ko: {
-      title:"Jäätelö 야테뢰 — 디종 수제 아이스크림",
-      metaDesc:"디종에서 직접 만드는 수제 아이스크림이에요. 인공 향료, 색소, 보존제는 넣지 않아요.",
+      title:"디종 수제 아이스크림 | Jäätelö 야테뢰",
+      metaDesc:"디종 레퓌블리크 광장에서 직접 만드는 수제 아이스크림, 야테뢰예요. 인공 향료·색소·보존제 없이 만드는 시그니처 맛 5가지를 만나 보세요.",
+      ogDesc:"디종 레퓌블리크 광장에서 직접 만드는 수제 아이스크림. 인공 향료·색소·보존제는 넣지 않아요.",
+      h1Keyword:" — 디종 수제 아이스크림",
       skip:"본문으로 바로 가기",
       logoAria:"Jäätelö — 맨 위로",
       logoSub:"아이스크림 · 디종",
@@ -1898,6 +1994,12 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
       metaIngredients:"좋은 재료만 골라 써요",
       metaBrothers:"두 형제가 직접 만들어요",
       mascotAlt:"분홍 목도리와 안경을 쓴 펭귄이 분홍 파도와 하늘색 파도 사이를 헤엄치는 Jäätelö 로고",
+      altMyrtille:"북유럽 베리로 만든 Jäätelö 미르티유 수제 아이스크림 한 스쿱",
+      altFraise:"과일 본연의 분홍빛, Jäätelö 프레즈 아르티크 수제 아이스크림 한 스쿱",
+      altCreme:"우유·크림·바닐라로 만든 Jäätelö 크렘 글라시에르 수제 아이스크림 한 스쿱",
+      altChoco:"진한 카카오의 Jäätelö 쇼코 수제 아이스크림 한 스쿱",
+      altCaramel:"솔티드 버터가 들어간 Jäätelö 브륑 카라멜 수제 아이스크림 한 스쿱",
+      altCone:"수제 아이스크림을 담을 준비가 된 Jäätelö 와플콘",
       sticker:"<small>디종에서</small><br>직접 만들어요",
       bandeau:"인공 향료 없이 <i>✦</i> 색소 없이 <i>✦</i> 보존제 없이 <i>✦</i> 매장에서 직접 만들어요 <i>✦</i> 핀란드의 맛을 담았어요 <i>✦</i>",
       menuKicker:"메뉴",
@@ -2006,6 +2108,26 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
     document.title = t("title");
     var meta = document.querySelector('meta[name="description"]');
     if(meta) meta.setAttribute("content", t("metaDesc"));
+    /* Partage et référencement suivent la langue affichée : titre et
+       description Open Graph / Twitter, og:locale, et URL canonique
+       propre à chaque version (?lang=en, ?lang=ko ; le français reste
+       l'URL de base, cible du x-default). */
+    var setMeta = function(selector, value){
+      var el = document.querySelector(selector);
+      if(el) el.setAttribute("content", value);
+    };
+    setMeta('meta[property="og:title"]', t("title"));
+    setMeta('meta[property="og:description"]', t("ogDesc"));
+    setMeta('meta[name="twitter:title"]', t("title"));
+    setMeta('meta[name="twitter:description"]', t("ogDesc"));
+    setMeta('meta[property="og:locale"]',
+      lang === "en" ? "en_US" : lang === "ko" ? "ko_KR" : "fr_FR");
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if(canonical){
+      canonical.setAttribute("href",
+        "https://drkumassan.github.io/Jaatelo/" +
+        (lang === "fr" ? "" : "?lang=" + lang));
+    }
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       el.textContent = t(el.getAttribute("data-i18n"));
     });
@@ -2036,12 +2158,24 @@ html.js-anim .valeurs .valeur:nth-child(3){transition-delay:.2s}
 
   document.querySelectorAll(".lang-switch button").forEach(function(btn){
     btn.addEventListener("click", function(){
-      applyLang(btn.getAttribute("data-lang"));
+      var lang = btn.getAttribute("data-lang");
+      applyLang(lang);
+      /* L'URL reflète la langue (?lang=…), sans rechargement : le lien
+         copié ou partagé rouvre la page dans la même langue. */
+      try{
+        var url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState(null, "", url);
+      }catch(e){}
     });
   });
 
+  /* Priorité : ?lang= (hreflang, lien partagé), puis choix mémorisé. */
   var saved = null;
-  try{ saved = window.localStorage.getItem("jaatelo-lang"); }catch(e){}
+  try{
+    saved = new URLSearchParams(window.location.search).get("lang") ||
+            window.localStorage.getItem("jaatelo-lang");
+  }catch(e){}
   applyLang(saved || "fr");
 })();
 </script>

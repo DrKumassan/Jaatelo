@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drkumassan.github.io/Jaatelo/sitemap.xml
